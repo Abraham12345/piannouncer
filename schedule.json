@@ -1,0 +1,36 @@
+{
+  "monday": [
+    {
+      "id": "ad126418-dac2-4065-a6f0-472b0ed67604",
+      "time": "10:40",
+      "file": "School_Bell_Ringing___Sound_Effect_1.mp3"
+    },
+    {
+      "id": "138eacdf-b888-4b3a-b94b-82f030aa44ee",
+      "time": "11:52",
+      "file": "Bismillah_-_Sound_Effect.mp3"
+    }
+  ],
+  "tuesday": [],
+  "wednesday": [
+    {
+      "id": "9df32b66-8f42-4501-a697-65b44d5d763e",
+      "time": "10:37",
+      "file": "School_Bell_Ringing___Sound_Effect_1.mp3"
+    },
+    {
+      "id": "256b7398-56f3-4dac-b618-e5f22b4ff875",
+      "time": "10:38",
+      "file": "School_Bell_Ringing___Sound_Effect_1.mp3"
+    },
+    {
+      "id": "51daf3ba-7d10-4d6f-8fac-2f5f3a350ff9",
+      "time": "10:40",
+      "file": "School_Bell_Ringing___Sound_Effect_1.mp3"
+    }
+  ],
+  "thursday": [],
+  "friday": [],
+  "saturday": [],
+  "sunday": []
+}

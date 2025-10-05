@@ -1,0 +1,95 @@
+sudo tee /opt/announcer/templates/index.html > /dev/null <<'HTML'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Announcement Scheduler</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 1em; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background:#f4f4f4; text-align:left; }
+    .flash { padding: 8px; margin-bottom:10px; border-radius:4px; }
+    .success { background:#e6ffed; color:#045; }
+    .error { background:#ffe6e6; color:#500; }
+    form.inline { display:inline; margin:0; padding:0; }
+    button.linklike { background:none; border:none; color:blue; text-decoration:underline; cursor:pointer; }
+    #clock { font-size:1.2em; margin-bottom:20px; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <h1>Announcement Scheduler</h1>
+
+  <div id="clock">Server time: {{ now }}</div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <h2>Upload Audio</h2>
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".mp3,.wav,.ogg" required>
+    <button type="submit">Upload</button>
+  </form>
+
+  <h2>Add Announcement</h2>
+  <form action="/add" method="post">
+    <label>Day:
+      <select name="day">
+        {% for d in days %}
+          <option value="{{ d }}">{{ d.capitalize() }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Time:
+      <input type="time" name="time" required>
+    </label>
+    <label>Audio:
+      <select name="audio_file">
+        {% for f in audio_files %}
+          <option value="{{ f }}">{{ f }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Add</button>
+  </form>
+
+  <h2>Scheduled Announcements</h2>
+  {% for day, jobs in schedule.items() %}
+    <h3>{{ day.capitalize() }}</h3>
+    <table>
+      <tr><th>Time</th><th>File</th><th>Actions</th></tr>
+      {% for job in jobs %}
+        <tr>
+          <td>{{ job.time }}</td>
+          <td>{{ job.file }}</td>
+          <td>
+            <form class="inline" action="/test" method="post">
+              <input type="hidden" name="file" value="{{ job.file }}">
+              <button type="submit" class="linklike">Test</button>
+            </form>
+            <a href="/delete/{{ day }}/{{ job.id }}">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+      {% if jobs|length == 0 %}
+        <tr><td colspan="3"><em>No items</em></td></tr>
+      {% endif %}
+    </table>
+  {% endfor %}
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').innerText =
+        "Server time: {{ now }} | Browser: " + now.toLocaleString();
+    }
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
+HTML
